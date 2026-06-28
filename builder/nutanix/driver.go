@@ -750,6 +750,8 @@ func (d *NutanixDriver) CreateRequest(ctx context.Context, vmConfig VmConfig, st
 
 		if vmConfig.OSType == "Linux" {
 			cloudInit := vmmModels.NewCloudInit()
+			cloudInitDatasourceType := vmmModels.CLOUDINITDATASOURCETYPE_CONFIG_DRIVE_V2
+			cloudInit.DatasourceType = &cloudInitDatasourceType
 			userDataScript := vmmModels.NewUserdata()
 			userDataScript.Value = &vmConfig.UserData
 			cloudInit.CloudInitScript = vmmModels.NewOneOfCloudInitCloudInitScript()
